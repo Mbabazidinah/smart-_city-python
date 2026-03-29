@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 fw-bold" style="color: var(--brand-dark);"><i class="fa-solid fa-border-all me-2"></i>Cells</h2>
+    <a href="{% url 'cell_create' %}" class="btn btn-brand rounded-pill px-4 shadow-sm">
+        <i class="fa-solid fa-plus me-2"></i> Add Cell
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for cell in cells %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-body">
+                <h5 class="mb-3 fw-bold">{{ cell.c_name }}</h5>
+                <p class="text-muted mb-3"><i class="fa-solid fa-location-arrow me-2"></i>{{ cell.sector.s_name }}, {{ cell.sector.district.get_d_name_display }}</p>
+                <hr class="text-muted opacity-25">
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">ID: #{{ cell.pk }}</small>
+                    <div class="btn-group">
+                        <a href="{% url 'cell_update' cell.pk %}" class="btn btn-sm btn-outline-secondary px-3"><i class="fa-solid fa-pen-to-square"></i></a>
+                        <a href="{% url 'cell_delete' cell.pk %}" class="btn btn-sm btn-outline-danger px-3"><i class="fa-solid fa-trash-can"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5 text-muted">
+        <i class="fa-solid fa-border-all display-4 mb-3 opacity-25 d-block"></i>
+        No cells registered.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+/* 
+   Smart City Waste Management System
+   60-30-10 Color Rule Implementation:
+   - 60% Primary Base: #F8F9FA (Backgrounds, cards, whitespace)
+   - 30% Secondary/Brand: #2D6A4F (Navbars, sidebars, primary buttons)
+   - 10% Accent: #FFB703 (Active links, alerts, CTAs)
+*/
+
+:root {
+    --primary-bg: #F8F9FA;
+    --brand-dark: #2D6A4F;
+    --accent-gold: #FFB703;
+    --brand-light: #40916c;
+    --text-dark: #212529;
+}
+
+body {
+    background-color: var(--primary-bg);
+    color: var(--text-dark);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background-color: var(--brand-dark) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-gold) !important;
+    font-weight: 600;
+}
+
+/* ── Buttons ── */
+.btn-brand {
+    background-color: var(--brand-dark);
+    color: white;
+    border: none;
+}
+.btn-brand:hover {
+    background-color: var(--brand-light);
+    color: white;
+}
+.btn-accent {
+    background-color: var(--accent-gold);
+    color: var(--text-dark);
+    font-weight: bold;
+    border: none;
+}
+.btn-accent:hover {
+    background-color: #e0a000;
+    color: var(--text-dark);
+}
+
+/* ── Cards & Containers ── */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    background-color: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.card-header.brand-header {
+    background-color: var(--brand-dark);
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+}
+
+/* ── Forms ── */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-light);
+    box-shadow: 0 0 0 0.25rem rgba(45, 106, 79, 0.25);
+}
+
+/* ── Footer ── */
+main {
+    flex: 1 0 auto;
+}
+.footer {
+    background-color: var(--brand-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* ── Dashboard Specific ── */
+.stat-card {
+    border-left: 5px solid var(--brand-dark);
+}
+.stat-card.accent {
+    border-left-color: var(--accent-gold);
+}
+.stat-icon {
+    font-size: 2.5rem;
+    color: var(--brand-dark);
+    opacity: 0.2;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}

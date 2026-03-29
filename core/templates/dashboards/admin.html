@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-gauge-high me-2 text-warning"></i>Admin Dashboard</h2>
+    <span class="badge bg-danger rounded-pill px-3 py-2">System Administrator</span>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card stat-card accent p-3 position-relative overflow-hidden h-100">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Total Waste</h6>
+            <h2 class="mb-0">{{ stats.total_weight }} <span class="fs-6 text-muted">kg</span></h2>
+            <i class="fa-solid fa-weight-scale stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Collections</h6>
+            <h2 class="mb-0">{{ stats.collections }}</h2>
+            <i class="fa-solid fa-trash-can stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Active Trucks</h6>
+            <h2 class="mb-0">{{ stats.trucks }}</h2>
+            <i class="fa-solid fa-truck-fast stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Households</h6>
+            <h2 class="mb-0">{{ stats.households }}</h2>
+            <i class="fa-solid fa-house stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header brand-header py-3">
+                <h5 class="mb-0"><i class="fa-solid fa-bolt me-2 text-warning"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-3">
+                    <a href="{% url 'collection_list' %}" class="btn btn-outline-secondary text-start p-3 shadow-sm rounded-3">
+                        <i class="fa-solid fa-list-check me-2 text-success"></i> Manage Collections
+                    </a>
+                    <a href="{% url 'truck_list' %}" class="btn btn-outline-secondary text-start p-3 shadow-sm rounded-3">
+                        <i class="fa-solid fa-route me-2 text-info"></i> Logistics Overview
+                    </a>
+                    <a href="{% url 'household_list' %}" class="btn btn-outline-secondary text-start p-3 shadow-sm rounded-3">
+                        <i class="fa-solid fa-users me-2 text-primary"></i> Household DB
+                    </a>
+                    <a href="/admin/" target="_blank" class="btn btn-brand text-start p-3 shadow-sm rounded-3">
+                        <i class="fa-solid fa-gear me-2 text-warning"></i> Django Admin Panel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="col-lg-8">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold" style="color: var(--brand-dark);">
+                    <i class="fa-solid fa-clock-rotate-left me-2"></i>Recent Collections
+                </h5>
+                <a href="{% url 'collection_list' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Date</th>
+                                <th>Household</th>
+                                <th>Weight</th>
+                                <th>Truck & Route</th>
+                                <th>Recycling Center</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for col in recent_collections %}
+                            <tr>
+                                <td class="ps-4">{{ col.collection_date }}</td>
+                                <td>{{ col.bin.household.resident_name|default:"Unknown" }}</td>
+                                <td><span class="badge bg-success shadow-sm">{{ col.weight }} kg</span></td>
+                                <td><small class="text-muted"><i class="fa-solid fa-truck text-secondary me-1"></i>{{ col.truck_route.truck.plate_number }}</small></td>
+                                <td>{{ col.center.name }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">No collections recorded recently.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

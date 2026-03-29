@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 fw-bold" style="color: var(--brand-dark);"><i class="fa-solid fa-house-chimney-user me-2"></i>Household Directory</h2>
+    <a href="{% url 'household_create' %}" class="btn btn-brand rounded-pill px-4 shadow-sm">
+        <i class="fa-solid fa-plus me-2"></i> Register New
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Resident Name</th>
+                        <th>Contact</th>
+                        <th>Cell / Sector / District</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in households %}
+                    <tr>
+                        <td class="ps-4 text-muted small">#{{ h.pk }}</td>
+                        <td class="fw-semibold">{{ h.resident_name|default:"Unknown" }}</td>
+                        <td>{{ h.contact|default:"-" }}</td>
+                        <td>
+                            <span class="badge bg-light text-dark border"><i class="fa-solid fa-location-dot me-1 text-danger"></i>{{ h.cell.sector.district.get_d_name_display }}</span>
+                            <small class="text-muted d-block mt-1">{{ h.cell.c_name }} / {{ h.cell.sector.s_name }}</small>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{% url 'household_update' h.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="{% url 'household_delete' h.pk %}" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash-can"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-folder-open display-4 mb-3 opacity-25 d-block"></i>
+                            No households registered.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

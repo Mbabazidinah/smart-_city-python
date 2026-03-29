@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-chart-line me-2 text-warning"></i>Analytics Dashboard</h2>
+    <span class="badge bg-info text-dark rounded-pill px-3 py-2">Data Analyst</span>
+</div>
+
+<!-- Key Metrics -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card stat-card accent p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Total Waste Volume</h6>
+            <h2 class="mb-0 text-success">{{ stats.total_collected }} <span class="fs-6 text-muted">kg</span></h2>
+            <i class="fa-solid fa-weight-scale stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Active Districts</h6>
+            <h2 class="mb-0">{{ stats.districts }}</h2>
+            <i class="fa-solid fa-map stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Monitored Households</h6>
+            <h2 class="mb-0">{{ stats.households }}</h2>
+            <i class="fa-solid fa-house-user stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Recycling Centers</h6>
+            <h2 class="mb-0">{{ stats.centers }}</h2>
+            <i class="fa-solid fa-recycle stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="row g-4">
+    <!-- Waste by District Bar Chart -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="mb-0 fw-bold" style="color: var(--brand-dark);"><i class="fa-solid fa-chart-bar me-2 text-muted"></i>Collection Value per District</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="districtChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Waste Types Pie Chart -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="mb-0 fw-bold" style="color: var(--brand-dark);"><i class="fa-solid fa-chart-pie me-2 text-muted"></i>Distribution by Type</h5>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                <canvas id="typeChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Trend Line Chart -->
+    <div class="col-12 mt-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header brand-header py-3">
+                <h5 class="mb-0"><i class="fa-solid fa-chart-area me-2 text-warning"></i>6-Month Timeline Trend</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="trendChart" height="80"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Theme Colors based on 60-30-10 rule
+    const cBrand = '#2D6A4F';
+    const cBrandLight = '#40916c';
+    const cAccent = '#FFB703';
+    const cBg = '#F8F9FA';
+
+    // 1. District Data
+    const dObj = {{ waste_by_district|safe }};
+    const dLabels = dObj.map(d => d.district);
+    const dData = dObj.map(d => d.total);
+
+    const ctxDistrict = document.getElementById('districtChart').getContext('2d');
+    new Chart(ctxDistrict, {
+        type: 'bar',
+        data: {
+            labels: dLabels,
+            datasets: [{
+                label: 'Total Collected (kg)',
+                data: dData,
+                backgroundColor: cBrand,
+                borderRadius: 6,
+                hoverBackgroundColor: cBrandLight
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, grid: { color: cBg } },
+                x: { grid: { display: false } }
+            },
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+    // 2. Type Data
+    const tObj = {{ type_data|safe }};
+    const tLabels = tObj.map(t => t.type);
+    const tData = tObj.map(t => t.total);
+    // fallback colors
+    const colors = [cBrandLight, cAccent, '#e0a000', '#1b4332'];
+
+    const ctxType = document.getElementById('typeChart').getContext('2d');
+    new Chart(ctxType, {
+        type: 'doughnut',
+        data: {
+            labels: tLabels,
+            datasets: [{
+                data: tData,
+                backgroundColor: colors.slice(0, tLabels.length),
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '65%',
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // 3. Monthly Trend Data
+    const mObj = {{ monthly_data|safe }};
+    const mLabels = mObj.map(m => m.month);
+    const mData = mObj.map(m => m.total);
+
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    
+    // Create gradient
+    let gradient = ctxTrend.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(45, 106, 79, 0.4)');
+    gradient.addColorStop(1, 'rgba(45, 106, 79, 0.05)');
+
+    new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+            labels: mLabels,
+            datasets: [{
+                label: 'Monthly Tonnage',
+                data: mData,
+                borderColor: cBrand,
+                backgroundColor: gradient,
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: cAccent,
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

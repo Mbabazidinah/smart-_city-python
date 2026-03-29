@@ -1,0 +1,174 @@
+{% load static %}
+<!-- Sidebar -->
+<nav id="sidebar" class="bg-dark text-white shadow-sm sidebar d-flex flex-column" style="min-width: 250px; height: 100vh;">
+    <div class="sidebar-header p-4 border-bottom border-secondary d-flex align-items-center">
+        <a href="{% if user.is_authenticated %}{% url 'dashboard_redirect' %}{% else %}{% url 'landing' %}{% endif %}" class="text-white text-decoration-none h4 mb-0 fw-bold">
+            <i class="fa-solid fa-leaf me-2 text-warning"></i> WasteWise
+        </a>
+    </div>
+
+    <div class="sidebar-body flex-grow-1" style="overflow-y: auto; overflow-x: hidden;">
+    <!-- Sidebar user panel -->
+    {% if user.is_authenticated %}
+    <div class="user-panel mt-3 pb-3 mb-3 border-bottom border-secondary d-flex p-3 align-items-center">
+        <div class="info">
+            <a href="#" class="d-block text-white text-decoration-none d-flex align-items-center">
+                <i class="fa-solid fa-user-circle fs-4 me-3 text-warning"></i>
+                <div class="d-flex flex-column">
+                    <span class="fw-bold">{{ user.username|title }}</span>
+                    <span class="badge bg-secondary text-light mt-1" style="font-size: 0.75rem;">{{ role|default:"User" }}</span>
+                </div>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <ul class="list-unstyled components p-3">
+        {% if user.is_authenticated %}
+            <li class="mb-2">
+                <a href="{% url 'dashboard_redirect' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'dashboard' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-gauge-high me-3"></i> Dashboard
+                </a>
+            </li>
+
+            {% comment %} ANALYST / ADMIN {% endcomment %}
+            {% if request.user.is_superuser or 'Analyst' in role or 'Admin' in role %}
+            <li class="mb-2">
+                <a href="#" class="d-flex align-items-center text-white text-decoration-none">
+                    <i class="fa-solid fa-chart-line me-3"></i> Reports & Analytics
+                </a>
+            </li>
+            {% endif %}
+
+            {% comment %} ADMIN ONLY: GEO DATA {% endcomment %}
+            {% if request.user.is_superuser or 'Admin' in role %}
+            <li class="mb-2 border-top border-secondary pt-3 mt-3">
+                <span class="text-white-50 small text-uppercase ms-3 fw-bold d-block mb-2">Location Data</span>
+                <a href="{% url 'district_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'districts' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-map-location-dot me-3"></i> Districts
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'sector_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'sectors' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-map-pin me-3"></i> Sectors
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'cell_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'cells' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-border-all me-3"></i> Cells
+                </a>
+            </li>
+            {% endif %}
+
+            {% comment %} OFFICER / ADMIN {% endcomment %}
+            {% if request.user.is_superuser or 'Operational Officer' in role or 'Admin' in role %}
+            <li class="mb-2 mt-3">
+                <span class="text-white-50 small text-uppercase ms-3 fw-bold d-block mb-2">Operations</span>
+                <a href="{% url 'collection_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'collections' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-trash-can me-3"></i> Waste Collections
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'household_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'households' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-house me-3"></i> Households
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'wastebin_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'bins' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-dumpster me-3"></i> Waste Bins
+                </a>
+            </li>
+            {% endif %}
+
+            {% comment %} MANAGER / ADMIN {% endcomment %}
+            {% if request.user.is_superuser or 'Data Manager' in role or 'Admin' in role %}
+            <li class="mb-2 mt-3">
+                <span class="text-white-50 small text-uppercase ms-3 fw-bold d-block mb-2">Logistics</span>
+                <a href="{% url 'truck_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'trucks' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-truck-fast me-3"></i> Trucks
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'route_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'routes' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-route me-3"></i> Routes
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'truckroute_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'truckroutes' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-truck-ramp-box me-3"></i> Truck Routes
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="{% url 'center_list' %}" class="d-flex align-items-center text-white text-decoration-none {% if 'centers' in request.path %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-recycle me-3"></i> Recycling Centers
+                </a>
+            </li>
+            {% endif %}
+
+            {% comment %} ADMIN ONLY {% endcomment %}
+            {% if request.user.is_superuser or 'Admin' in role %}
+            <li class="mb-2 border-top border-secondary pt-3 mt-3">
+                <a href="/admin/" target="_blank" class="d-flex align-items-center text-warning text-decoration-none">
+                    <i class="fa-solid fa-gear me-3"></i> System Config
+                </a>
+            </li>
+            {% endif %}
+        {% else %}
+            <li class="mb-2">
+                <a href="{% url 'landing' %}" class="d-flex align-items-center text-white text-decoration-none {% if request.path == '/' %}fw-bold text-warning{% endif %}">
+                    <i class="fa-solid fa-house me-3"></i> Home
+                </a>
+            </li>
+            <li class="mb-2">
+                <a href="#about" class="d-flex align-items-center text-white text-decoration-none">
+                    <i class="fa-solid fa-circle-info me-3"></i> About Project
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+    </div>
+
+    <div class="sidebar-footer p-3 border-top border-secondary mt-auto w-100">
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn btn-warning w-100 d-flex align-items-center justify-content-center text-dark fw-bold">
+                <i class="fa-solid fa-lock me-2"></i> Login
+            </a>
+        {% endif %}
+    </div>
+</nav>
+
+<style>
+/* Base Sidebar styling */
+.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+/* Custom Scrollbar for sidebar */
+.sidebar-body::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.sidebar-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+.sidebar .components a {
+    padding: 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+.sidebar .components a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffc107 !important;
+}
+</style>

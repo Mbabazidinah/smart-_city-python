@@ -1,0 +1,46 @@
+<footer class="footer mt-auto py-5 bg-dark">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4">
+                <h5 class="text-white mb-3"><i class="fa-solid fa-leaf text-warning me-2"></i>WasteWise</h5>
+                <p class="small text-muted mb-0">
+                    A comprehensive smart city initiative aimed at sustainable waste management, 
+                    efficient logistics, and data-driven ecological planning for Kigali City.
+                </p>
+            </div>
+            
+            <div class="col-lg-4 offset-lg-1">
+                <h6 class="text-white mb-3">Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><a href="{% url 'landing' %}" class="text-muted text-decoration-none hover-white">Home</a></li>
+                    <li class="mb-2"><a href="#about" class="text-muted text-decoration-none hover-white">About Project</a></li>
+                    <li class="mb-2"><a href="{% url 'login' %}" class="text-muted text-decoration-none hover-white">Staff Login</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-3">
+                <h6 class="text-white mb-3">Contact Support</h6>
+                <ul class="list-unstyled small text-muted">
+                    <li class="mb-2"><i class="fa-solid fa-phone me-2"></i>+250 (0) 788 123 456</li>
+                    <li class="mb-2"><i class="fa-solid fa-envelope me-2"></i>support@wastewise.rw</li>
+                    <li class="mb-2"><i class="fa-solid fa-location-dot me-2"></i>KN 5 Rd, Kigali, Rwanda</li>
+                </ul>
+            </div>
+        </div>
+        
+        <hr class="border-secondary mt-4 mb-4">
+        
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="small text-muted mb-0">&copy; {% now "Y" %} Smart City 2026 Initiative. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                <span class="badge bg-secondary">System v1.0.0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .hover-white:hover { color: #fff !important; }
+</style>

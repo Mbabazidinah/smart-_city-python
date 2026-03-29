@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="row align-items-center py-5">
+    <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start">
+        <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fs-6 shadow-sm">
+            Smart City 2026 Initiative
+        </span>
+        <h1 class="display-4 fw-bold mb-4" style="color: var(--brand-dark);">
+            Intelligent Waste Management for a <span class="text-success">Greener Future</span>
+        </h1>
+        <p class="lead text-muted mb-4">
+            WasteWise revolutionizes urban sanitation by integrating smart routing, real-time analytics, 
+            and automated household collections. Building the foundation for an eco-friendly Kigali.
+        </p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <a href="{% url 'login' %}" class="btn btn-brand btn-lg px-5 shadow-sm rounded-pill">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Staff Portal Login
+            </a>
+            <a href="#about" class="btn btn-outline-secondary btn-lg px-5 rounded-pill">
+                Learn More
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <!-- Dashboard Mockup Image Placeholder -->
+        <div class="card bg-white shadow-lg border-0 rounded-4 overflow-hidden position-relative" style="height: 400px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+            <div class="position-absolute top-50 start-50 translate-middle text-center w-100 px-4">
+                <i class="fa-solid fa-chart-line display-1 text-success mb-3 opacity-50"></i>
+                <h3 class="text-muted">Data-Driven Insights</h3>
+                <p class="text-muted mb-0">Real-time tracking of city-wide metrics</p>
+            </div>
+            <!-- Decorative dots -->
+            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                <i class="fa-solid fa-circle text-warning ms-1" style="font-size: 0.5rem;"></i>
+                <i class="fa-solid fa-circle text-success ms-1" style="font-size: 0.5rem;"></i>
+                <i class="fa-solid fa-circle text-danger ms-1" style="font-size: 0.5rem;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="about" class="row py-5 mt-5">
+    <div class="col-12 text-center mb-5">
+        <h2 class="fw-bold" style="color: var(--brand-dark);">Core System Capabilities</h2>
+        <div class="mx-auto" style="width: 60px; height: 4px; background-color: var(--accent-gold); border-radius: 2px;"></div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white" 
+                     style="width: 80px; height: 80px; background-color: var(--brand-dark);">
+                    <i class="fa-solid fa-truck-fast fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Logistics Optimization</h4>
+                <p class="text-muted mb-0">Dynamic routing for collection trucks to maximize efficiency and minimize fuel consumption across all designated sectors.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-dark shadow-sm" 
+                     style="width: 80px; height: 80px; background-color: var(--accent-gold);">
+                    <i class="fa-solid fa-chart-pie fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Real-time Analytics</h4>
+                <p class="text-muted mb-0">Custom dashboards providing actionable insights, weight metrics, and predictive trends for city planners and analysts.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-4 text-white" 
+                     style="width: 80px; height: 80px; background-color: #40916c;">
+                    <i class="fa-solid fa-house-chimney-window fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Household Tracking</h4>
+                <p class="text-muted mb-0">Comprehensive monitoring of waste bins and collection schedules down to the specific household and cell level.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

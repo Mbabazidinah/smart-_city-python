@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa-solid fa-truck-routing me-2 text-warning"></i>Logistics & Data Manager</h2>
+    <span class="badge bg-primary rounded-pill px-3 py-2">Infrastructure Control</span>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card stat-card accent p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Active Fleet</h6>
+            <h2 class="mb-0">{{ stats.trucks }} <span class="fs-6 text-muted">trucks</span></h2>
+            <i class="fa-solid fa-truck stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Approved Routes</h6>
+            <h2 class="mb-0">{{ stats.routes }}</h2>
+            <i class="fa-solid fa-map-location-dot stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Truck Routes</h6>
+            <h2 class="mb-0">{{ stats.truck_routes }}</h2>
+            <i class="fa-solid fa-route stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card p-3 position-relative overflow-hidden h-100 shadow-sm border-0">
+            <h6 class="text-muted text-uppercase fw-bold mb-1">Total Tonnage</h6>
+            <h2 class="mb-0 text-success">{{ stats.total_weight }} <span class="fs-6 text-muted">kg</span></h2>
+            <i class="fa-solid fa-scale-balanced stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Quick Access -->
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 mb-4 h-100">
+            <div class="card-header brand-header py-3">
+                <h5 class="mb-0"><i class="fa-solid fa-bars-progress me-2 text-warning"></i>Operations Control</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'truck_create' %}" class="list-group-item list-group-item-action py-3">
+                        <i class="fa-solid fa-plus text-primary me-2"></i> Register New Truck
+                    </a>
+                    <a href="{% url 'route_create' %}" class="list-group-item list-group-item-action py-3">
+                        <i class="fa-solid fa-map-pin text-success me-2"></i> Define Collection Route
+                    </a>
+                    <a href="{% url 'center_create' %}" class="list-group-item list-group-item-action py-3">
+                        <i class="fa-solid fa-building text-info me-2"></i> Add Recycling Center
+                    </a>
+                    <a href="{% url 'truck_list' %}" class="list-group-item list-group-item-action py-3 text-muted">
+                        <i class="fa-solid fa-arrow-up-right-from-square me-2"></i> View All Logistics Info
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Collections Feed -->
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold" style="color: var(--brand-dark);">
+                    <i class="fa-solid fa-satellite-dish text-danger me-2 animation-pulse"></i>Live Collection Feed
+                </h5>
+                <a href="{% url 'collection_list' %}" class="btn btn-sm btn-brand rounded-pill px-3">History</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for col in recent_collections %}
+                    <div class="list-group-item p-4">
+                        <div class="d-flex w-100 justify-content-between mb-2">
+                            <h6 class="mb-1 fw-bold"><i class="fa-solid fa-truck fw-normal text-muted me-2"></i>Vehicle: {{ col.truck_route.truck.plate_number }}</h6>
+                            <small class="text-muted"><i class="fa-regular fa-clock me-1"></i>{{ col.collection_date }}</small>
+                        </div>
+                        <p class="mb-1">
+                            <i class="fa-solid fa-arrow-right text-success me-2"></i>
+                            Delivered <span class="badge bg-warning text-dark mx-1">{{ col.weight }} kg</span> 
+                            to <strong>{{ col.center.name }}</strong>
+                        </p>
+                        <small class="text-muted"><i class="fa-solid fa-route me-1"></i>Route: {{ col.truck_route.route.start_point }} &rarr; {{ col.truck_route.route.end_point }}</small>
+                    </div>
+                    {% empty %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-wind fs-1 mb-3 opacity-25 d-block"></i>
+                            No recent logistics activity detected.
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .animation-pulse {
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+    }
+</style>
+{% endblock %}

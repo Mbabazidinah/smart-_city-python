@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0 fw-bold" style="color: var(--brand-dark);"><i class="fa-solid fa-trash-can me-2"></i>Waste Bin Inventory</h2>
+    <a href="{% url 'wastebin_create' %}" class="btn btn-brand rounded-pill px-4 shadow-sm">
+        <i class="fa-solid fa-plus me-2"></i> Add Bin
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Bin #</th>
+                        <th>Type</th>
+                        <th>Capacity</th>
+                        <th>Assigned To</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bins %}
+                    <tr>
+                        <td class="ps-4 text-muted fw-bold">#{{ b.pk }}</td>
+                        <td><span class="badge bg-secondary rounded-pill px-3">{{ b.type|default:"General" }}</span></td>
+                        <td>{{ b.capacity }} <small class="text-muted">kg</small></td>
+                        <td>
+                            <div class="fw-semibold">{{ b.household.resident_name }}</div>
+                            <small class="text-muted"><i class="fa-solid fa-location-dot me-1 text-danger"></i>{{ b.location|default:b.household.cell.sector.district.get_d_name_display }}</small>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a href="{% url 'wastebin_update' b.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a href="{% url 'wastebin_delete' b.pk %}" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash-can"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-dumpster display-4 mb-3 opacity-25 d-block"></i>
+                            No waste bins assigned.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

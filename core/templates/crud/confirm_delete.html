@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center pt-5">
+    <div class="col-md-6 col-lg-5 text-center">
+        
+        <div class="card shadow border-0 rounded-4 overflow-hidden">
+            <div class="bg-danger py-4 px-3 text-white">
+                <i class="fa-solid fa-triangle-exclamation display-4 mb-3"></i>
+                <h3 class="fw-bold mb-0">Confirm Deletion</h3>
+            </div>
+            
+            <div class="card-body p-4 p-sm-5">
+                <p class="lead mb-4">Are you sure you want to permanently delete this {{ type }}?</p>
+                
+                <div class="bg-light p-3 rounded mb-4 text-start font-monospace small text-muted border border-danger border-opacity-25">
+                    <strong>Record ID:</strong> #{{ obj.pk }}<br>
+                    <strong>Details:</strong> {{ obj }}
+                </div>
+
+                <p class="text-danger small mb-5"><i class="fa-solid fa-circle-info me-1"></i>This action cannot be undone and may cascade delete related records.</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a href="javascript:history.back()" class="btn btn-light rounded-pill px-4 shadow-sm flex-sm-grow-1">Cancel</a>
+                        <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm flex-sm-grow-1">
+                            <i class="fa-solid fa-trash-can me-2"></i> Yes, Delete
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
